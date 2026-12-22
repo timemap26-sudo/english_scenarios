@@ -36,7 +36,12 @@ h1,h2{font-family:var(--disp);font-weight:800;line-height:1.1;text-wrap:balance}
 .demo .on{background:var(--blue);color:#fff}.demo .on span{animation:lit 4s calc(var(--i)*.35s) infinite}
 @keyframes lit{0%,12%{color:#ffffff70}22%,92%{color:#fff}100%{color:#ffffff70}}
 .notice{margin:24px var(--g) 0;padding:14px 18px;background:#fff;border-radius:14px;font-weight:700}
-.home main{padding:clamp(28px,4vw,56px) var(--g);display:grid;gap:clamp(36px,5vw,64px);max-width:1400px;margin:auto}
+.home main{padding:clamp(28px,4vw,56px) var(--g);display:grid;gap:clamp(20px,2.5vw,32px);max-width:1400px;margin:auto}
+#shelf{display:grid;gap:clamp(36px,5vw,64px)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;scroll-margin-top:16px}
+.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 18px;border:0;border-radius:14px;background:#fff;font-weight:700}
+.tabs small{font-size:14px;font-weight:400;color:var(--sub)}
+.tabs [aria-pressed=true]{background:var(--ink);color:#fff}.tabs [aria-pressed=true] small{color:#fff}
 .home h2{font-size:clamp(26px,3vw,38px);font-weight:900;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:18px}
 .home h2 small{font:400 17px var(--en)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
@@ -50,6 +55,11 @@ h1,h2{font-family:var(--disp);font-weight:800;line-height:1.1;text-wrap:balance}
 .cap b{font:800 clamp(20px,2vw,27px)/1.1 var(--disp)}.cap .zh{color:#fff;font-weight:700}
 .cap small{font-size:14px;display:flex;gap:8px;align-items:center;margin-top:4px}.cap i{font-style:normal;font-weight:700;background:#fff;color:var(--ink);border-radius:6px;padding:0 7px}
 footer{padding:0 var(--g) 40px;font-size:14px;max-width:60em}
+
+/* 玩過的人：縮短開頭，直接看到選單 */
+.again .hero{display:block;min-height:0}.again .stagepic,.again .lead{display:none}
+.again .hero .say{padding-block:24px 0;gap:10px;max-width:1400px;margin:auto}.again .hero h1{font-size:clamp(36px,4vw,52px)}
+.again main{padding-top:24px}
 
 /* 對話框 */
 dialog{border:0;padding:0;margin:auto;border-radius:24px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:var(--ink);background:#fff;overflow:auto}
@@ -166,4 +176,10 @@ dialog h2{font-size:32px}
   .scrolly{padding-block:14px;gap:12px}.play:not(.end) .scrolly::before{display:none}.line .en{font-size:21px}.line>.zh{font-size:15px;margin-top:2px}.opt{padding-block:8px}.opt .zh{font-size:14px}.tools{margin-top:6px}
   .dock{min-height:84px;padding-top:10px}#mic{width:60px;height:60px}}
 @media(max-width:480px){.cap{padding:10px 12px 14px}.cap b{font-size:18px}.cap .zh{font-size:15px}.cap small{flex-wrap:wrap}.grid{gap:12px}.cover{border-radius:16px}}
+@media(min-width:1100px){.home .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 手機：一列一個劇本，整個分類一個畫面看得完 */
+@media(max-width:600px){.home main{gap:16px;padding-top:24px}#shelf{gap:32px}.home h2{margin-bottom:12px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tabs button{padding:6px 4px;gap:5px;font-size:16px}
+  .home .grid{grid-template-columns:minmax(0,1fr);gap:10px}.home .cover{flex-direction:row;align-items:center;border-radius:16px}.home .cover:hover{transform:none}
+  .home .cover .pic{width:104px;height:88px;aspect-ratio:auto;flex:none}.home .cover .pic em{top:auto;bottom:0;left:0;right:0;border-radius:0;padding:1px 0;text-align:center;font-size:13px}.home .cap{padding:8px 14px;flex:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

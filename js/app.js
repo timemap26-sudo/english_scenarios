@@ -48,10 +48,23 @@
   }
 
   /* ---------- 首頁 ---------- */
-  const GROUPS = [['會議與客戶', '主持、報告、應對、社交', ['meeting', 'call', 'present', 'client', 'network', 'dinner']],
-    ['辦公室日常', '閒聊、面談、帶人、談條件', ['office', 'coffee', 'newbie', 'raise', 'review', 'interview']],
-    ['中醫診所', '接電話、顧櫃檯、管大小事', ['booking', 'frontdesk', 'clinicboss']],
-    ['生活與冒險', '派對、旅行，還有一些怪事', ['party', 'london', 'jungle', 'train', 'space', 'hotel']]];
+  const GROUPS = [['談生意', '開價、提案、簽約、收款', ['deal', 'proposal', 'contract', 'payment', 'client', 'dinner']],
+    ['會議社交', '主持、報告、認識新朋友', ['meeting', 'call', 'present', 'network']],
+    ['辦公室', '閒聊、面談、帶人、談條件', ['office', 'coffee', 'newbie', 'raise', 'review', 'interview']],
+    ['中醫診所', '接電話、顧櫃檯、談合作', ['booking', 'frontdesk', 'clinicboss', 'corporate']],
+    ['生活冒險', '派對、旅行，還有一些怪事', ['party', 'london', 'jungle', 'train', 'space', 'hotel']]]
+    .map(([h, sub, ids]) => [h, sub, ids.filter(story)]);
+  const ALL = '全部';
+  let tab = store.get('tab', GROUPS[0][0]);
+  if (tab !== ALL && !GROUPS.some(g => g[0] === tab)) tab = GROUPS[0][0];
+  const shelf = () => GROUPS.filter(g => tab === ALL || g[0] === tab).map(([h, sub, ids]) => `<section><h2>${h}<small>${sub}</small></h2><div class="grid">${ids.map(cover).join('')}</div></section>`).join('');
+  function setTab(t) {
+    tab = t; store.set('tab', t);
+    $$('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
+    $('#shelf').innerHTML = shelf();
+  }
+  // 同一類的下一個劇本，讓玩家玩完可以直接接著玩
+  function nextOf(id) { const ids = GROUPS.find(g => g[2].includes(id))[2]; return ids[(ids.indexOf(id) + 1) % ids.length]; }
   function cover(id) {
     const s = story(id), [sc, w, m] = s.cover, n = Object.keys(s.ends).length, g = (got[id] || []).length;
     return `<button type="button" class="cover" data-open="${id}" style="--c:${s.color}">
@@ -61,17 +74,19 @@
   function home() {
     view = 'home'; G = null;
     const demo = [["I'm here for the coffee.", 0], ["Let's get started.", 1], ['Sorry, wrong room.', 0]];
-    app.className = 'home';
+    const last = [store.get('last', ''), ...Object.keys(saves)].find(id => saves[id] && story(id));
+    app.className = 'home' + (last || Object.keys(got).length ? ' again' : ''); // 玩過的人直接看到選單
     app.innerHTML = `<header class="hero"><div class="say">
         <h1>開口冒險</h1>
         <p class="lead">角色問你問題，畫面給你幾句英文。<strong>唸出哪一句，劇情就往哪裡走。</strong></p>
         <p class="stat">${STORIES.length} 個劇本，${STORIES.reduce((a, s) => a + Object.keys(s.ends).length, 0)} 種結局，${total} 個常用片語</p>
-        <p class="acts"><button type="button" class="btn" data-open="meeting">從主持會議開始</button><a class="btn ghostb" href="#/book">${ico('book')}片語本 ${Object.keys(seen).length}</a></p>
+        <p class="acts">${last ? `<button type="button" class="btn" data-go="${last}">繼續「${story(last).zh}」</button>` : '<button type="button" class="btn" id="pick">挑一個劇本</button>'}<a class="btn ghostb" href="#/book">${ico('book')}片語本 ${Object.keys(seen).length}</a></p>
       </div>
       <div class="stagepic" aria-hidden="true">${Art.scene('meeting')}${Art.actor('leo', 'worried')}${Art.actor('grant', 'surprised')}${Art.actor('nina', 'happy')}
         <div class="demo"><p>Do you want to kick things off?</p><ol>${demo.map(([t, on]) => `<li${on ? ' class="on"' : ''}>${t.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ')}</li>`).join('')}</ol></div></div></header>
       ${notice()}
-      <main>${GROUPS.map(([h, sub, ids]) => `<section><h2>${h}<small>${sub}</small></h2><div class="grid">${ids.map(cover).join('')}</div></section>`).join('')}</main>
+      <main><div class="tabs" role="group" aria-label="劇本分類">${[...GROUPS.map(g => [g[0], g[2].length]), [ALL, STORIES.length]].map(([t, n]) => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${t}<small>${n}</small></button>`).join('')}</div>
+        <div id="shelf">${shelf()}</div></main>
       <footer><p>語音辨識由瀏覽器提供，聲音可能會送到瀏覽器廠商的伺服器處理；這個網站不會錄音，進度只存在你的裝置上。</p></footer>`;
   }
   function notice() {
@@ -97,7 +112,7 @@
     G = sv && (story(id).nodes[sv.node]) ? { ...fresh(id), ...sv } : fresh(id);
     show();
   }
-  const persist = () => { saves[G.id] = { node: G.node, items: G.items, log: G.log, hist: G.hist }; store.set('saves', saves); };
+  const persist = () => { saves[G.id] = { node: G.node, items: G.items, log: G.log, hist: G.hist }; store.set('saves', saves); store.set('last', G.id); };
   function show() {
     view = 'play';
     const s = story(G.id), n = s.nodes[G.node], c = Art.cast[n.w];
@@ -197,7 +212,7 @@
       <div class="panel"><div class="scrolly"><p class="kind ${e[0]}">${{ good: '好結局', ok: '普通結局', odd: '意外結局' }[e[0]]}${isNew ? '，第一次發現' : ''}</p>
         <h1>${esc(e[1])}</h1><p class="zh big">${e[2]}</p><div class="tale" data-def><p class="en">${rich(e[3])}</p><p class="zh">${esc(e[4])}</p></div>
         <p class="prog"><span style="width:${list.length / Object.keys(s.ends).length * 100}%"></span></p><p class="small">這個劇本的結局 ${list.length} / ${Object.keys(s.ends).length}${v.length ? `，這次開口 ${v.length} 句，平均唸對 ${avg}%` : ''}</p>
-        <p class="acts"><button type="button" class="btn" id="undo">${ico('redo')}回到上一個選擇</button><button type="button" class="btn ghostb" data-new="${G.id}">從頭再玩</button><a class="btn ghostb" href="#/">其他劇本</a></p>
+        <p class="acts"><button type="button" class="btn" id="undo">${ico('redo')}回到上一個選擇</button><button type="button" class="btn ghostb" data-new="${G.id}">從頭再玩</button><button type="button" class="btn ghostb" data-open="${nextOf(G.id)}">下一個：${story(nextOf(G.id)).zh}</button><a class="btn ghostb" href="#/">其他劇本</a></p>
         ${ph.size ? `<h2>這次用到的片語</h2><ul class="plist">${[...ph.values()].map(p => `<li><button type="button" class="hearp" data-say="${esc(p.en)}" aria-label="聽發音">${ico('play')}</button><b>${esc(p.en)}</b><span>${esc(p.zh)}</span></li>`).join('')}</ul>` : ''}
         <h2>你說過的句子</h2><ol class="said">${said.map(l => `<li><button type="button" class="hearp" data-say="${esc(l[0])}" aria-label="聽發音">${ico('play')}</button><div><p class="en">${esc(l[0])}</p><p class="zh">${esc(l[1])}</p></div>${l[2] != null ? `<em>${l[2]}%</em>` : ''}</li>`).join('')}</ol></div></div>`;
     collect(e[3]); Speech.ding('end');
@@ -228,6 +243,8 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('button,a,.ph,.opt'); if (!t) { if (e.target === dlg) dlg.close(); return; }
     const d = t.dataset;
+    if (d.tab) return setTab(d.tab);
+    if (t.id === 'pick') return $('.tabs').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
     if (d.open) return intro(d.open);
     if ('close' in d) return dlg.close();
     if (d.new || d.go) { const id = d.new || d.go; if (d.new) { delete saves[id]; store.set('saves', saves); } Speech.unlock(); dlg.close(); return go('#/play/' + id); }
