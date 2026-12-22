@@ -11,7 +11,7 @@
     return w.replace(/n't$/, ' not').replace(/'m$/, ' am').replace(/'re$/, ' are').replace(/'ll$/, ' will').replace(/'ve$/, ' have')
       .replace(/'d$/, ' would').replace(/^(it|he|she|that|there|what|who|where|how|here)'s$/, '$1 is').replace(/'/g, '');
   }
-  const clean = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/(\d+):00/g, "$1").replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const clean = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/(\d+):00/g, "$1").replace(/\b([a-z])\.\s?([a-z])\b\.?/g, '$1$2').replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).filter(Boolean);
   /* 傳回 [{w, i}]，i 是原句第幾個字，用來上色 */
   const tokens = s => clean(s).flatMap((raw, i) => expand(raw).split(' ').filter(Boolean).map(w => ({ w, i })));
   function lev(a, b) {
