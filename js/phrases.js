@@ -1,0 +1,323 @@
+/* 片語表：[片語, 中文, 可選的正規式]。遊戲會自動在台詞和選項裡標出來 */
+window.PHRASES = `
+kick things off|開始、開場
+get started|開始|get started
+on the agenda|在議程上
+a couple of|兩三個、幾個
+hard stop|一定得結束的時間
+keep an eye on|留意、看著
+dive right in|直接開始
+take notes|做筆記、做記錄
+action items|待辦事項
+go around the room|輪流發言
+go over|仔細看過、討論|go over
+top priority|最優先的事
+behind schedule|進度落後
+heads-up|事先提醒
+take this offline|會後私下討論
+use a hand|需要幫忙
+help me out|幫我一把
+give you a hand|幫你一把
+pitch in|一起出力
+show us the ropes|教我們怎麼做
+walk you through|一步步帶你做
+set up a quick call|安排一通簡短電話
+that's on me|是我的錯
+slipped my mind|一時忘了
+point fingers|互相指責
+circle back|晚點再回來談
+next up|接下來是
+move on|繼續下一個
+stay on track|不要離題
+go ahead|請便、請說
+cut you off|打斷你說話
+running out of time|快沒時間了
+on mute|靜音中
+loud and clear|非常清楚
+breaking up|（通話）斷斷續續
+get down to business|開始談正事
+push back|延後|push back
+holding us up|卡住我們、造成延誤
+set in stone|不能更改
+short on people|人手不足
+call it a day|收工、今天到此為止
+with all due respect|恕我直言
+middle ground|折衷方案
+make it happen|想辦法做到
+take a vote|投票表決
+going around in circles|原地打轉
+sleep on it|考慮一晚再決定
+final say|最終決定權
+stick to the plan|照計畫走
+no matter what|無論如何
+build on it|以此為基礎擴充
+make it in time|趕得上
+tight budget|預算很緊
+worth it|值得
+pay off|有回報
+in the long run|長遠來看
+outside the box|跳脫框架
+on the same page|有共識
+on board|贊成、加入
+sum up|總結
+follow up|後續跟進
+play it by ear|見機行事
+all set|準備就緒
+without a hitch|非常順利
+making time|抽空
+how's it going|最近好嗎
+can't complain|還不錯、沒什麼好抱怨
+swamped|忙翻了
+it's on me|我請客
+split the bill|各付各的
+my treat|我請客
+tell me about it|就是說啊、我懂
+take it easy|放輕鬆
+on my plate|手上要處理的事
+I've been there|我也經歷過
+we've all been there|大家都經歷過
+easier said than done|說得比做得容易
+give it a try|試試看
+you're a natural|你很有天分
+get used to|習慣
+caught up on sleep|補眠
+check it out|去看看
+spoil it|爆雷、破壞驚喜
+lucky you|你真幸運
+come along|一起來
+count me in|算我一份
+rain check|改天再約
+so far, so good|目前為止都不錯
+ups and downs|有好有壞、起起伏伏
+up to speed|跟上進度
+worth the wait|值得等
+hit the spot|正合胃口、很滿足
+grab lunch|吃午餐
+keep me posted|有消息再跟我說
+unwind|放鬆
+curl up|窩著
+hang out|出去玩、相處
+out of shape|體力不好
+a piece of cake|小事一樁
+at the last minute|最後一刻
+I'm in|我加入|I'm in(?=[!.,])
+by the way|對了、順帶一提
+a good word|美言幾句
+good for you|太好了、真為你高興
+figuring it out|摸索中
+a piece of advice|一個建議
+I'm all ears|洗耳恭聽
+get to know|認識
+make sense|有道理、清楚|makes? sense
+keep it in mind|記在心裡
+have a seat|請坐
+just about to|正要
+I know, right|就是說啊
+small talk|閒聊、寒暄
+straight to the point|直接切入重點
+on your mind|在想什麼
+finding my feet|適應新環境
+run the place|管理這個地方
+I had no idea|我完全不知道
+do me a favour|幫我個忙
+cut down on|減少
+go a long way|大有幫助
+you got me|被你看穿了
+rush into|倉促決定
+made up|（心意）已決|mind is made up
+done your homework|做好功課
+wing it|臨場發揮
+practice run|演練
+cross that bridge when I come to it|船到橋頭自然直
+have a point|說得有道理
+brought in|帶進（客戶、生意）|brought in
+nailed it|做得太好了
+as I'll ever be|再準備也就這樣了
+buy that|買帳、相信|won't buy that
+good call|好決定
+beat around the bush|拐彎抹角
+never mind|沒關係、算了
+go the extra mile|多付出一份努力
+bring to the table|帶來什麼貢獻
+start over|重新來過
+comes to mind|想到|comes to mind
+thought it through|想清楚
+fair enough|有道理、合理
+came to me|突然想到
+I'll give you that|這點我承認
+have in mind|心裡想的
+open to suggestions|願意聽建議
+a bit steep|有點貴
+meet me halfway|各退一步
+settle for|勉強接受
+bottom line|底線
+pulling my leg|開我玩笑|pulling (my|your) leg
+dead serious|超級認真
+drive a hard bargain|很會討價還價
+look elsewhere|另尋機會
+hold on|等一下
+jump to conclusions|太快下結論
+you have my word|我向你保證
+think it over|考慮一下
+take the call|接電話
+put her through|把她轉接過來
+call her back|回電給她
+went down|（網站）掛掉|went down
+on hold|在線上等候
+I'm on it|我正在處理|(I'm|already) on it
+hung up|掛斷電話
+back door|後門
+what on earth|到底
+look into it|調查一下
+fed up with|受夠了
+not a big deal|沒什麼大不了
+not at all|一點也不
+came out wrong|說錯話了
+sort of|算是吧
+out of this world|好得不得了
+help yourself|請自便
+get to the bottom of|查個水落石出
+up and running|正常運作
+get back to you|回覆你
+for sure|確定
+as good as done|幾乎等於完成
+on the ball|機靈、反應快
+at the latest|最晚
+in the loop|知道最新狀況
+a rough idea|大概的概念
+give or take|左右、上下
+your guess is as good as mine|我也不知道
+back me up|支持我
+take it from here|接手
+cut corners|偷工減料、便宜行事
+pull an all-nighter|熬夜通宵
+got to be kidding|開玩笑的吧
+in this together|同舟共濟
+bit off more than I can chew|不自量力
+upfront|坦白的
+make it up to me|補償我
+on the house|本店招待、免費
+honesty is the best policy|誠實為上策
+fingers crossed|祈禱好運
+hand it to you|不得不佩服你
+in the first place|一開始
+let's not go there|別提那個了
+butterflies in my stomach|緊張得要命
+sleep a wink|闔眼
+be yourself|做你自己
+take a deep breath|深呼吸
+you've got this|你沒問題的
+on your own|靠自己
+practice makes perfect|熟能生巧
+fake it till you make it|先裝到像，就會成真
+thanks for having me|謝謝你邀請我
+quick learner|學得快的人
+team player|有團隊精神的人
+to make a long story short|長話短說
+the good part|精彩的地方
+back it up|拿出證明
+picked up|（自然）學會|picked up coding
+take my word for it|相信我
+take on|承擔|take on too much
+working on it|正在改進
+fair point|說得對
+missed a deadline|錯過期限
+dropped the ball|搞砸了
+take away from|從中學到
+all your eggs in one basket|孤注一擲
+silver lining|一線希望
+think on my feet|隨機應變
+right up my alley|正合我意
+works for me|我可以、我方便
+you made it|你來了、你成功了
+a little something|一點小東西
+you shouldn't have|你太客氣了
+up for it|敢試、有興趣
+give it a shot|試試看
+on second thought|改變主意了
+it grows on you|越來越喜歡
+better late than never|遲到總比不到好
+grabbed a bite|隨便吃了點東西
+long time no see|好久不見
+rings a bell|有點印象
+make yourself at home|當自己家
+breaking the ice|破冰
+mingle|到處跟人聊天
+watch out|小心
+cat person|貓派
+win him over|贏得牠的心
+go way back|認識很久了
+driving me crazy|把我逼瘋
+turn it down|關小聲
+join them|加入他們|If you can't beat them, join them
+that's the spirit|這就對了
+two left feet|手腳不協調、不會跳舞
+for a living|以…維生
+between jobs|待業中
+talk shop|聊工作
+believe it or not|信不信由你
+have a clue|有頭緒
+keep it to yourself|保密
+freak me out|嚇到我
+freak out|嚇到、抓狂
+let it be|隨它去
+put you in touch|幫你們牽線
+mean a lot to me|對我意義重大
+I'll pass|不用了、我跳過
+these days|最近
+big fan of|超喜歡
+lets me down|讓我失望
+you bet|當然
+sit this one out|這次先不參加
+hit it off|一見如故、合得來
+get going|該走了|get going
+the night is still young|夜晚才剛開始
+had a blast|玩得超開心
+catch up|敘舊、聊近況|catch up again
+to be honest|老實說
+in a hurry|趕時間
+in a bad mood|心情不好
+a lifesaver|救星
+turning it off and on|重新開機
+wish me luck|祝我好運
+right now|現在、馬上
+no way|不行、不可能
+no problem at all|完全沒問題
+fall asleep|睡著|(fell|fall) asleep
+second chance|第二次機會
+tell her the truth|說實話|tell (her|me) the truth
+have all night|有一整晚
+give me a hint|給我提示
+one more chance|再一次機會
+last words|遺言、最後想說的話
+what's for breakfast|早餐吃什麼
+come in peace|為和平而來
+wrong number|打錯電話
+that depends|看情況|(that|it) depends
+wake me up|叫醒我
+for a while|一陣子
+believe in|相信|believe in
+look for|尋找|look(ing|ed)? for
+hide and seek|捉迷藏
+change your mind|改變主意
+look like|看起來像|look like
+by mistake|不小心、弄錯
+travel light|輕裝旅行
+that's very kind of you|你人真好
+how do I get to|怎麼去
+turn left|左轉
+go straight|直走
+got it|懂了|got it now
+I'd rather|我寧願|I(?:'d| would) rather
+write it down|寫下來
+coming up|馬上來
+lie down|躺下
+anything else|還有別的
+`.trim().split('\n').map(l => { const [en, zh, re] = l.split('|'); const r = l.split('|').slice(2).join('|'); return { en, zh, re: new RegExp('(?<![A-Za-z])(?:' + (r || en.replace(/[.*+?^${}()[\]\\]/g, '\\$&')) + ')(?![A-Za-z])', 'i') }; })
+  .sort((a, b) => b.en.length - a.en.length);
+/* 傳回 [{start, end, p}]，較長的片語優先、不重疊 */
+window.findPhrases = s => {
+  const out = [];
+  for (const p of PHRASES) { const m = p.re.exec(s); if (m && !out.some(o => m.index < o.end && m.index + m[0].length > o.start)) out.push({ start: m.index, end: m.index + m[0].length, p }); }
+  return out.sort((a, b) => a.start - b.start);
+};
