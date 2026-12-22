@@ -58,6 +58,8 @@ dialog .pic{aspect-ratio:16/9}dialog .pic .actor{height:92%}
 dialog .close{position:absolute;top:12px;right:12px}
 dialog .body{padding:22px 24px 26px;display:grid;gap:12px}
 dialog h2{font-size:32px}
+.endsh{font-weight:700}
+.endsh small{margin-left:8px;font-size:14px;font-weight:400;color:var(--sub)}
 .ends{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ends li{font-size:14px;padding:3px 10px;border-radius:8px;background:#f1eff7;color:var(--sub)}
 .good{--k:#0b7a4b}.ok{--k:#5b566e}.odd{--k:#b0420c}

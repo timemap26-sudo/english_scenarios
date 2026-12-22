@@ -84,7 +84,8 @@
     dlg.className = 'intro'; dlg.style.setProperty('--c', s.color);
     dlg.innerHTML = `<div class="pic">${Art.scene(sc)}${Art.actor(w, m)}</div><button type="button" class="round close" data-close aria-label="關閉">${ico('x')}</button>
       <div class="body"><h2 id="dlgTitle">${esc(s.title)}</h2><p class="zh">${s.zh}（難度 ${s.level}）</p><p>${s.blurb}</p>
-      <ul class="ends" aria-label="結局收集">${Object.entries(s.ends).map(([k, e]) => `<li class="${g.includes(k) ? e[0] : ''}">${g.includes(k) ? e[2] : '？？？'}</li>`).join('')}</ul>
+      <p class="endsh">結局收集 ${g.length} / ${Object.keys(s.ends).length}<small>選不同句子，結局也不同</small></p>
+      <ul class="ends" aria-label="結局收集">${Object.entries(s.ends).map(([k, e]) => `<li class="${g.includes(k) ? e[0] : ''}">${g.includes(k) ? e[2] : '未解鎖'}</li>`).join('')}</ul>
       <p class="acts">${saves[id] ? `<button type="button" class="btn" data-go="${id}">繼續上次</button><button type="button" class="btn ghostb" data-new="${id}">重新開始</button>` : `<button type="button" class="btn" data-new="${id}">開始</button>`}</p></div>`;
     dlg.showModal();
   }
