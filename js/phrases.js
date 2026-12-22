@@ -444,6 +444,85 @@ seal it|敲定
 flip a coin|擲硬幣
 if you insist|如果你堅持
 see you off|送你一程
+won't stop ringing|響個不停
+pick up the phone|接電話|(?:pick|picks|picked) up the phone
+fully booked|約滿了
+squeeze me in|幫我擠個時間
+waiting list|候補名單
+first thing tomorrow|明天一早
+be the first to know|第一個知道
+an opening|空檔、空位|(?:an|'s an) opening
+opens up|空出來
+close by|在附近
+nine sharp|九點整
+best number to reach you|最方便聯絡你的號碼
+read that back|複誦一次
+a short walk from|走路很近
+something came up|臨時有事
+who's calling|請問哪位
+double check|再確認一次
+down for|登記的是|down for three
+my mistake|是我的錯
+let it slide|這次就算了
+rules are rules|規定就是規定
+text you|傳簡訊給你
+give you a call|打電話給你
+the day before|前一天
+call an ambulance|叫救護車
+emergency room|急診室
+that was close|好險
+good catch|幸好你發現
+comes first|最重要
+bring in|找（人）來|bring in
+anything but|除了…都可以
+next in line|下一位
+thank you for your patience|謝謝你耐心等候
+in the meantime|在這期間
+good things take time|好事多磨
+make it right|補救
+step out|出去一下
+walk-ins|現場掛號的人
+fill out|填寫
+toss and turn|翻來覆去睡不著
+go through|一起看過、逐項處理|go through it
+read it out|唸出來
+looks worse than it feels|看起來比實際可怕
+stick out|伸出
+go easy on|節制
+live without|沒有…也能過
+an acquired taste|要習慣才會喜歡
+for good|永久地|for good
+one of those days|諸事不順的一天
+deal with|處理
+sort out|搞定、整理
+running low|快用完了
+called in sick|請病假
+cover the evening shift|代晚班
+fill in|代班|fill in at
+ask around|到處問問
+work overtime|加班
+more than enough|綽綽有餘
+up for discussion|有商量餘地
+nothing to hide|沒什麼好隱瞞
+shop around|貨比三家
+throw in|附贈
+got yourself a deal|成交
+what would it take|要怎樣才能
+in writing|白紙黑字寫下來
+what could go wrong|能出什麼差錯
+counting on us|指望我們
+right this way|這邊請
+beg your pardon|你說什麼（請再說一次）
+in black and white|白紙黑字
+a long story|說來話長|It's a long story
+care to explain|要不要解釋一下
+up to standard|符合標準
+a team effort|團隊合作的成果
+as we go|隨手、邊做邊
+take it personally|放在心上
+look our patients in the eye|坦然面對
+one step at a time|一步一步來
+keep it all together|把一切打理好
 `.trim().split('\n').map(l => { const [en, zh, re] = l.split('|'); const r = l.split('|').slice(2).join('|'); return { en, zh, re: new RegExp('(?<![A-Za-z])(?:' + (r || en.replace(/[.*+?^${}()[\]\\]/g, '\\$&')) + ')(?![A-Za-z])', 'i') }; })
   .sort((a, b) => b.en.length - a.en.length);
 /* 傳回 [{start, end, p}]，較長的片語優先、不重疊 */

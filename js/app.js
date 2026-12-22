@@ -50,6 +50,7 @@
   /* ---------- 首頁 ---------- */
   const GROUPS = [['會議與客戶', '主持、報告、應對、社交', ['meeting', 'call', 'present', 'client', 'network', 'dinner']],
     ['辦公室日常', '閒聊、面談、帶人、談條件', ['office', 'coffee', 'newbie', 'raise', 'review', 'interview']],
+    ['中醫診所', '接電話、顧櫃檯、管大小事', ['booking', 'frontdesk', 'clinicboss']],
     ['生活與冒險', '派對、旅行，還有一些怪事', ['party', 'london', 'jungle', 'train', 'space', 'hotel']]];
   function cover(id) {
     const s = story(id), [sc, w, m] = s.cover, n = Object.keys(s.ends).length, g = (got[id] || []).length;
