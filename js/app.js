@@ -48,7 +48,9 @@
   }
 
   /* ---------- 首頁 ---------- */
-  const GROUPS = [['職場英文', '會議、閒聊、談判、面試', ['office', 'meeting', 'coffee', 'raise', 'client', 'interview']], ['生活與冒險', '派對、旅行，還有一些怪事', ['party', 'london', 'jungle', 'train', 'space', 'hotel']]];
+  const GROUPS = [['會議與客戶', '主持、報告、應對、社交', ['meeting', 'call', 'present', 'client', 'network', 'dinner']],
+    ['辦公室日常', '閒聊、面談、帶人、談條件', ['office', 'coffee', 'newbie', 'raise', 'review', 'interview']],
+    ['生活與冒險', '派對、旅行，還有一些怪事', ['party', 'london', 'jungle', 'train', 'space', 'hotel']]];
   function cover(id) {
     const s = story(id), [sc, w, m] = s.cover, n = Object.keys(s.ends).length, g = (got[id] || []).length;
     return `<button type="button" class="cover" data-open="${id}" style="--c:${s.color}">
@@ -72,7 +74,7 @@
       <footer><p>語音辨識由瀏覽器提供，聲音可能會送到瀏覽器廠商的伺服器處理；這個網站不會錄音，進度只存在你的裝置上。</p></footer>`;
   }
   function notice() {
-    if (inApp) return '<p class="notice">你正在用 App 內建的瀏覽器，麥克風多半不能用。請點右上角選單，改用 Safari 或 Chrome 開啟。</p>';
+    if (inApp) return '<p class="notice">想用說的來玩，請點選單，改用 Safari 或 Chrome 開啟。留在這裡多半不能用麥克風，但可以用點選的方式玩。</p>';
     if (!Speech.canListen) return '<p class="notice">這個瀏覽器不支援語音辨識，已改成點選模式。想用說的來玩，請用電腦或 Android 的 Chrome、Edge，或 iPhone 的 Safari。</p>';
     return '';
   }

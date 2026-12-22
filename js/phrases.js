@@ -313,6 +313,137 @@ write it down|寫下來
 coming up|馬上來
 lie down|躺下
 anything else|還有別的
+on the line|在線上
+get the ball rolling|開始進行
+running late|快遲到了、會晚到
+fill you in|跟你說明狀況
+run through|快速說明一遍
+crystal clear|非常清楚
+dial in|撥號加入會議
+share my screen|分享我的螢幕
+in a nutshell|簡單來說
+long story short|長話短說|(?<!a )long story short
+as you can see|如你所見
+carry on|繼續
+didn't catch that|沒聽清楚
+put it another way|換個方式說
+came out of nowhere|突然冒出來
+speak for themselves|不言而喻
+one at a time|一個一個來
+jump in|插話、加入
+clearing that up|說清楚|clearing that up
+cut out|斷訊
+a bit of a stretch|有點勉強
+stretched thin|人力吃緊
+take a load off our minds|讓我們放心
+meet in the middle|折衷
+sounds like a plan|就這麼辦
+night owl|夜貓子
+can't wait to|等不及要
+take a look|看一下
+holding up|撐得住|How are you holding up
+a bundle of nerves|緊張得不得了
+by heart|背熟
+like the back of my hand|瞭若指掌
+as I go along|邊做邊想
+better safe than sorry|有備無患
+pull it off|成功辦到
+bear with me|請耐心聽我說
+win them back|重新抓住他們
+stand out from the crowd|脫穎而出
+hands down|毫無疑問
+you get what you pay for|一分錢一分貨
+be my guest|請便
+from day one|從第一天起
+trade secret|商業機密
+plan B|備案
+to be frank|坦白說
+work out|行得通|work out
+less is more|少即是多
+all in all|整體來說
+a bit of a rollercoaster|大起大落
+got the hang of|上手、摸熟
+stepped up|挺身而出
+hands full|忙得不可開交
+burned out|身心俱疲
+speak up|說出來
+let the team down|讓團隊失望
+blow over|平息、過去
+reach out|聯繫、求助
+time off|休假
+pick my battles|選擇性地堅持
+two heads are better than one|三個臭皮匠勝過一個諸葛亮
+out of the way|先解決掉
+raised the bar|提高標準
+sugarcoat|說得委婉
+get the picture|懂意思
+fell through the cracks|被遺漏
+touch base|聯絡、聊一下近況
+looking ahead|展望未來
+up for the challenge|願意接受挑戰
+as long as|只要
+sign me up|幫我報名
+what's the catch|有什麼條件
+live with that|可以接受
+not my cup of tea|不是我的菜
+keep up the good work|繼續保持
+welcome aboard|歡迎加入
+show you around|帶你四處看看
+messing with you|逗你的
+no such thing as|沒有所謂的
+around the corner|在轉角、就在附近
+act natural|自然一點
+off to a great start|有個好的開始
+settling in|適應新環境
+fits right in|完全融入
+pick your brain|向你請教
+as soon as possible|越快越好
+break it down|拆解
+start from scratch|從零開始
+look it over|看過一遍
+look up|查詢|(?<!s )look(?:ed it)? up
+give it a go|試試看
+dig one up|挖一個出來
+take the lead|主導
+by accident|不小心
+beat yourself up|自責
+own up to|承認
+laughed it off|一笑置之
+short and sweet|簡短扼要
+pay it forward|把好意傳下去
+split up|分頭行動
+stick together|一起行動
+follow my lead|跟著我做
+try it out|試用、試試看
+to die for|好得不得了
+what brings you here|什麼風把你吹來
+lead the way|帶路
+blew me away|讓我驚艷
+you caught me|被你抓到了
+are killing me|痛死我了
+under wraps|保密中
+my lips are sealed|我會守口如瓶
+keep in touch|保持聯絡
+run out|用完|run out
+old school|復古
+deep pockets|財力雄厚
+off the ground|起步
+hidden gem|隱藏版好店
+steer clear of|避開
+raise a glass|舉杯
+going on|快要（多久）|going on three years
+take after|長得像
+as you can tell|你看得出來
+a bit rusty|有點生疏
+now we're talking|這才對嘛
+see what I can do|看看能怎麼幫忙
+pull some strings|動用關係
+I'm stuffed|我吃撐了
+dig in|開動
+seal it|敲定
+flip a coin|擲硬幣
+if you insist|如果你堅持
+see you off|送你一程
 `.trim().split('\n').map(l => { const [en, zh, re] = l.split('|'); const r = l.split('|').slice(2).join('|'); return { en, zh, re: new RegExp('(?<![A-Za-z])(?:' + (r || en.replace(/[.*+?^${}()[\]\\]/g, '\\$&')) + ')(?![A-Za-z])', 'i') }; })
   .sort((a, b) => b.en.length - a.en.length);
 /* 傳回 [{start, end, p}]，較長的片語優先、不重疊 */
