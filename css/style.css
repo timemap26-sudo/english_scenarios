@@ -56,6 +56,25 @@ h1,h2{font-family:var(--disp);font-weight:800;line-height:1.1;text-wrap:balance}
 .cap small{font-size:14px;display:flex;gap:8px;align-items:center;margin-top:4px}.cap i{font-style:normal;font-weight:700;background:#fff;color:var(--ink);border-radius:6px;padding:0 7px}
 footer{padding:0 var(--g) 40px;font-size:14px;max-width:60em}
 
+/* 小情境與公民考試 */
+#find{width:100%;max-width:520px;min-height:50px;border:2.5px solid var(--ink);border-radius:14px;padding:0 16px;background:#fff}
+.kinds{display:inline-flex;gap:4px;background:#fff;border-radius:14px;padding:4px;margin-bottom:16px}
+.kinds button{min-height:44px;border:0;border-radius:11px;background:none;padding:6px 18px;font-weight:700}.kinds [aria-pressed=true]{background:var(--blue);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.tile{display:grid;align-content:space-between;gap:6px;min-height:84px;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:var(--c);color:#fff}
+.tile b{font-size:19px;line-height:1.25;font-weight:900}.tile small{font-size:14px}
+.mock{background:#1c3f94;color:#fff;border-radius:20px;padding:22px 24px;display:grid;gap:16px;max-width:760px}.mock b{display:block;font-size:20px}
+.facts{max-width:760px;display:grid;gap:12px}.facts h2{margin:0}.facts ul{padding-left:1.2em;display:grid;gap:8px}.facts .zh{display:block;color:var(--ink)}.facts a{font-weight:700;margin:0 4px}
+.hits,.sits{list-style:none;padding:0;display:grid;gap:8px}.hits{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.hits button{width:100%;height:100%;text-align:left;border:0;border-radius:14px;background:#fff;padding:12px 16px;display:grid;align-content:start;gap:2px}.hits span{line-height:1.35}.hits small{color:var(--sub);font-size:14px}
+.sits{counter-reset:n;gap:0}.sits button{counter-increment:n;width:100%;min-height:46px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 4px;display:flex;gap:12px}.sits button::before{content:counter(n);font-weight:700;color:var(--c);min-width:1.4em}
+.sits button:hover{background:#f1eff7}
+dialog.pack .pic{aspect-ratio:5/2}
+.react{border-radius:18px;background:#f1eff7;padding:14px 18px}.react.yes{background:#d9f2e4}.react.no{background:#fde4d6}.react .small{margin-top:8px}
+.react~.opts .gone,.react~.opts .opt::before{display:none}
+.tag65{align-self:flex-start;background:var(--sun);border-radius:8px;padding:2px 10px;font-size:14px;font-weight:700}
+[data-s=react] #mic{display:none}[data-s=react] #next{margin-left:auto;flex:none}
+
 /* 玩過的人：縮短開頭，直接看到選單 */
 .again .hero{display:block;min-height:0}.again .stagepic,.again .lead{display:none}
 .again .hero .say{padding-block:24px 0;gap:10px;max-width:1400px;margin:auto}.again .hero h1{font-size:clamp(36px,4vw,52px)}
@@ -179,7 +198,8 @@ dialog h2{font-size:32px}
 @media(min-width:1100px){.home .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* 手機：一列一個劇本，整個分類一個畫面看得完 */
 @media(max-width:600px){.home main{gap:16px;padding-top:24px}#shelf{gap:32px}.home h2{margin-bottom:12px}
-  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tabs button{flex-direction:column;padding:7px 2px;gap:0;font-size:16px;line-height:1.35}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tabs button{flex-direction:column;padding:7px 2px;gap:0;font-size:16px;line-height:1.35}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{min-height:76px;padding:10px}.tile b{font-size:17px}.tile small{font-size:13px}.kinds{display:flex}.kinds button{flex:1;padding:6px}
   .home .grid{grid-template-columns:minmax(0,1fr);gap:10px}.home .cover{flex-direction:row;align-items:center;border-radius:16px}.home .cover:hover{transform:none}
   .home .cover .pic{width:104px;height:88px;aspect-ratio:auto;flex:none}.home .cover .pic em{top:auto;bottom:0;left:0;right:0;border-radius:0;padding:1px 0;text-align:center;font-size:13px}.home .cap{padding:8px 14px;flex:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

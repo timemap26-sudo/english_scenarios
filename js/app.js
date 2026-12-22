@@ -11,10 +11,10 @@
   const prefs = Object.assign({ zh: true, auto: true, tap: false, rate: 1 }, store.get('prefs', {}));
   const savePrefs = () => store.set('prefs', prefs);
   const got = store.get('got', {}), saves = store.get('saves', {}), seen = store.get('phr', {});
-  const story = id => STORIES.find(s => s.id === id);
+  const story = id => STORIES.find(s => s.id === id) || PACKS.find(p => p.id === id);
   const tapMode = () => prefs.tap || !Speech.canListen;
   const inApp = /\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
-  let micOK = false, G = null, view = '';
+  let micOK = false, G = null, view = '', startAt = 0;
 
   /* ---------- 片語 ---------- */
   function rich(text, live) {
@@ -55,17 +55,50 @@
     ['生活趣事', '約會、室友、派對、旅行', ['date', 'roommate', 'party', 'london']],
     ['探險奇遇', '海盜、雪山、叢林，還有外星人', ['pirate', 'yeti', 'jungle', 'train', 'space', 'hotel']]]
     .map(([h, sub, ids]) => [h, sub, ids.filter(story)]);
-  const ALL = '全部';
-  let tab = store.get('tab', GROUPS[0][0]);
-  if (tab !== ALL && !GROUPS.some(g => g[0] === tab)) tab = GROUPS[0][0];
-  const shelf = () => GROUPS.filter(g => tab === ALL || g[0] === tab).map(([h, sub, ids]) => `<section><h2>${h}<small>${sub}</small></h2><div class="grid">${ids.map(cover).join('')}</div></section>`).join('');
+  const ALL = '全部', EXAM = '公民考試', packs = g => PACKS.filter(p => p.group === g);
+  const MINI = { 辦公室: 'office', 生活趣事: 'life' }, talks = PACKS.filter(p => p.type === 'talk'), nTalk = talks.reduce((a, p) => a + p.keys.length, 0);
+  let tab = store.get('tab', GROUPS[0][0]), kind = store.get('kind', 'mini');
+  if (tab !== ALL && tab !== EXAM && !GROUPS.some(g => g[0] === tab)) tab = GROUPS[0][0];
+  const head = (h, sub) => `<h2>${h}<small>${sub}</small></h2>`;
+  const tile = p => { const g = got[p.id] || []; return `<button type="button" class="tile" data-open="${p.id}" style="--c:${p.color}"><b>${p.zh}</b><small>${saves[p.id] ? '可以繼續' : g.includes('all') ? '全對' : g.includes('pass') ? '通過' : g.length ? '玩過了' : `${p.type === 'mock' ? '考 20' : p.keys.length} ${p.type === 'exam' || p.type === 'mock' ? '題' : '個情境'}`}</small></button>`; };
+  const tiles = list => `<div class="tiles">${list.map(tile).join('')}</div>`;
+  const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const UPD = 'https://www.uscis.gov/citizenship/testupdates';
+  function exam() {
+    const ps = packs('citizen'), of = t => ps.filter(p => p.type === t);
+    return `<section>${head('公民模擬考', '跟正式考試一樣用說的')}<div class="mock"><p><b>最多問 20 題，答對 12 題就通過，答錯 9 題就結束。</b>題目從官方題庫隨機抽，不含各州答案不同的 4 題。</p><p class="acts">${saves.us_mock ? '<button type="button" class="btn" data-go="us_mock">繼續上次</button><button type="button" class="btn ghostb" data-new="us_mock">重新開始</button>' : '<button type="button" class="btn" data-new="us_mock">開始模擬考</button>'}</p></div></section>
+      <section>${head('分類練習', '答錯會馬上告訴你答案')}${tiles(of('exam'))}</section>
+      <section>${head('面試對話', '報到、宣誓、表格問題、聽不懂怎麼說')}${tiles(of('iv'))}</section>
+      <section class="facts">${head('考試須知', '')}<p>這裡用的是 2025 年版題庫，適用於 2025 年 10 月 20 日以後遞交 N-400 的人。更早遞交的人考 2008 年版，請看${link('https://www.uscis.gov/citizenship', ' USCIS 官網')}。</p>
+        <p>總統、副總統、眾議院議長和首席大法官的名字會變。這裡用的是 2026 年 12 月官網列出的名字，面試前請再查一次${link(UPD, '最新答案')}。</p>
+        <p>下面 4 題每一州答案不同，所以沒有放進練習，請先查好自己的答案：</p><ul>${CIVICS_OWN.map(([, q, zh, u]) => `<li><b>${esc(q)}</b><span class="zh">${zh}${link(u, '去查')}</span></li>`).join('')}</ul>
+        <p>年滿 65 歲而且持綠卡滿 20 年的人，只需要準備 20 題特別題，用自己的語言回答，10 題答對 6 題就通過。練習時這些題目會標示「65/20」。</p>
+        <p>這是練習用的遊戲，不是 USCIS 的官方網站，也不是法律意見。</p></section>`;
+  }
+  const group = ([h, sub, ids]) => {
+    const long = `<div class="grid">${ids.map(cover).join('')}</div>`, m = MINI[h];
+    if (!m) return `<section>${head(h, sub)}${long}</section>`;
+    const ps = packs(m), n = ps.reduce((a, p) => a + p.keys.length, 0);
+    if (tab === ALL) return `<section>${head(h, sub)}${long}</section><section>${head(h + '小情境', `${n} 個，一來一往就有反應`)}${tiles(ps)}</section>`;
+    return `<section>${head(h, sub)}<div class="kinds" role="group" aria-label="玩法">${[['mini', `小情境 ${n}`], ['long', `長劇本 ${ids.length}`]].map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${t}</button>`).join('')}</div>${kind === 'long' ? long : tiles(ps)}</section>`;
+  };
+  const shelf = () => tab === EXAM ? exam() : GROUPS.filter(g => tab === ALL || g[0] === tab).map(group).join('') + (tab === ALL ? exam() : '');
   function setTab(t) {
     tab = t; store.set('tab', t);
     $$('.tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
-    $('#shelf').innerHTML = shelf();
+    $('#find').value = ''; $('#shelf').innerHTML = shelf();
   }
-  // 同一類的下一個劇本，讓玩家玩完可以直接接著玩
-  function nextOf(id) { const ids = GROUPS.find(g => g[2].includes(id))[2]; return ids[(ids.indexOf(id) + 1) % ids.length]; }
+  // 搜尋劇本、小情境和考題，中英文都可以
+  function search(v) {
+    v = v.trim().toLowerCase();
+    if (!v) { $('#shelf').innerHTML = shelf(); return; }
+    const has = (...t) => t.join(' ').toLowerCase().includes(v), out = [];
+    STORIES.forEach(s => has(s.title, s.zh, s.blurb) && out.push([`data-open="${s.id}"`, s.zh, s.title, '長劇本']));
+    PACKS.forEach(p => { if (p.type === 'mock') return; const all = has(p.title, p.zh); p.keys.forEach((k, i) => { const n = p.nodes[k]; if (all || has(n.name, ...n.t, ...(p.type === 'exam' ? [] : n.o.flatMap(o => [o[0], o[1]])))) out.push([`data-new="${p.id}" data-at="${i}"`, p.type === 'exam' ? n.t[1] : n.name, n.t[0], p.zh]); }); });
+    $('#shelf').innerHTML = `<section>${head(out.length ? `找到 ${out.length} 個` : '找不到', out.length ? out.length > 60 ? '先列出前 60 個，多打幾個字會更準' : '點一個直接開始' : '換個字試試，例如「請假」「點餐」「taxi」')}<ul class="hits">${out.slice(0, 60).map(([d, a, b, c]) => `<li><button type="button" ${d}><b>${esc(a)}</b><span>${esc(b)}</span><small>${esc(c)}</small></button></li>`).join('')}</ul></section>`;
+  }
+  // 同一類的下一個，讓玩家玩完可以直接接著玩
+  function nextOf(id) { const p = story(id), ids = p.quick ? packs(p.group).filter(x => x.type !== 'mock').map(x => x.id) : GROUPS.find(g => g[2].includes(id))[2]; return ids[(ids.indexOf(id) + 1) % ids.length]; }
   function cover(id) {
     const s = story(id), [sc, w, m] = s.cover, n = Object.keys(s.ends).length, g = (got[id] || []).length;
     return `<button type="button" class="cover" data-open="${id}" style="--c:${s.color}">
@@ -80,13 +113,14 @@
     app.innerHTML = `<header class="hero"><div class="say">
         <h1>開口冒險</h1>
         <p class="lead">角色問你問題，畫面給你幾句英文。<strong>唸出哪一句，劇情就往哪裡走。</strong></p>
-        <p class="stat">${STORIES.length} 個劇本，${STORIES.reduce((a, s) => a + Object.keys(s.ends).length, 0)} 種結局，${total} 個常用片語</p>
+        <p class="stat">${STORIES.length} 個劇本，${STORIES.reduce((a, s) => a + Object.keys(s.ends).length, 0)} 種結局，${nTalk} 個小情境，還有美國公民考試</p>
         <p class="acts">${last ? `<button type="button" class="btn" data-go="${last}">繼續「${story(last).zh}」</button>` : '<button type="button" class="btn" id="pick">挑一個劇本</button>'}<a class="btn ghostb" href="#/book">${ico('book')}片語本 ${Object.keys(seen).length}</a></p>
       </div>
       <div class="stagepic" aria-hidden="true">${Art.scene('meeting')}${Art.actor('leo', 'worried')}${Art.actor('grant', 'surprised')}${Art.actor('nina', 'happy')}
         <div class="demo"><p>Do you want to kick things off?</p><ol>${demo.map(([t, on]) => `<li${on ? ' class="on"' : ''}>${t.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ')}</li>`).join('')}</ol></div></div></header>
       ${notice()}
-      <main><div class="tabs" role="group" aria-label="劇本分類">${[...GROUPS.map(g => [g[0], g[2].length]), [ALL, STORIES.length]].map(([t, n]) => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${t}<small>${n}</small></button>`).join('')}<button type="button" id="lucky">隨機<small>抽一個</small></button></div>
+      <main><div class="tabs" role="group" aria-label="劇本分類">${[...GROUPS.map(g => [g[0], g[2].length + (MINI[g[0]] ? packs(MINI[g[0]]).reduce((a, p) => a + p.keys.length, 0) : 0)]), [EXAM, '124 題'], [ALL, STORIES.length + nTalk]].map(([t, n]) => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${t}<small>${n}</small></button>`).join('')}<button type="button" id="lucky">隨機<small>抽一個</small></button></div>
+        <input id="find" type="search" placeholder="搜尋情境，例如：請假、點餐、taxi" aria-label="搜尋情境">
         <div id="shelf">${shelf()}</div></main>
       <footer><p>語音辨識由瀏覽器提供，聲音可能會送到瀏覽器廠商的伺服器處理；這個網站不會錄音，進度只存在你的裝置上。</p></footer>`;
   }
@@ -97,6 +131,7 @@
   }
   function intro(id) {
     const s = story(id), [sc, w, m] = s.cover, g = got[id] || [];
+    if (s.quick) return packIntro(s);
     dlg.className = 'intro'; dlg.style.setProperty('--c', s.color);
     dlg.innerHTML = `<div class="pic">${Art.scene(sc)}${Art.actor(w, m)}</div><button type="button" class="round close" data-close aria-label="關閉">${ico('x')}</button>
       <div class="body"><h2 id="dlgTitle">${esc(s.title)}</h2><p class="zh">${s.zh}（難度 ${s.level}）</p><p>${s.blurb}</p>
@@ -106,33 +141,58 @@
     dlg.showModal();
   }
 
+  function packIntro(p) {
+    const [sc, w, m] = p.cover, q = p.type === 'exam';
+    dlg.className = 'intro pack'; dlg.style.setProperty('--c', p.color);
+    dlg.innerHTML = `<div class="pic">${Art.scene(sc)}${Art.actor(w, m)}</div><button type="button" class="round close" data-close aria-label="關閉">${ico('x')}</button>
+      <div class="body"><h2 id="dlgTitle">${esc(p.zh)}</h2><p class="zh">${esc(p.title)}（難度 ${p.level}）</p>
+      <p class="acts">${saves[p.id] ? `<button type="button" class="btn" data-go="${p.id}">繼續上次</button><button type="button" class="btn ghostb" data-new="${p.id}">重新開始</button>` : `<button type="button" class="btn" data-new="${p.id}">${p.type === 'mock' ? '開始模擬考' : `從頭開始，共 ${p.keys.length} ${q ? '題' : '個'}`}</button>`}</p>
+      ${p.type === 'mock' ? '' : `<p class="endsh">${q ? '或從某一題開始' : '或直接挑一個情境'}</p><ol class="sits">${p.keys.map((k, i) => `<li><button type="button" data-new="${p.id}" data-at="${i}">${esc(q ? p.nodes[k].t[1] : p.nodes[k].name)}</button></li>`).join('')}</ol>`}</div>`;
+    dlg.showModal();
+  }
+
   /* ---------- 遊戲 ---------- */
-  const fresh = id => ({ id, node: 'start', items: [], log: [], hist: [] });
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const fresh = (id, at = 0) => {
+    const s = story(id), seq = s.quick ? s.type === 'mock' ? mix([...s.keys]).slice(0, 20) : s.keys.slice(at) : null;
+    return { id, node: seq ? seq[0] : 'start', items: [], log: [], hist: [], seq };
+  };
+  const right = () => G.log.filter(l => l[3]).length;
+  // 小情境和考題照順序往下走，走完再看表現決定結局
+  function nextNode() {
+    const s = story(G.id), n = G.log.length, ok = right();
+    if (s.type === 'mock') { if (ok >= 12) return 'pass'; if (n - ok >= 9) return 'fail'; }
+    if (n < G.seq.length) return G.seq[n];
+    if (s.type === 'exam') return ok === n ? 'all' : ok / n >= .6 ? 'pass' : 'fail';
+    if (s.type === 'iv') return ok / n >= .8 ? 'pass' : 'fail';
+    return ok / n >= .7 ? 'pro' : ok / n > .3 ? 'mix' : 'joker';
+  }
   function enter(id) {
-    const sv = saves[id];
-    G = sv && (story(id).nodes[sv.node]) ? { ...fresh(id), ...sv } : fresh(id);
+    const sv = saves[id], at = startAt; startAt = 0;
+    G = sv && (story(id).nodes[sv.node]) ? { ...fresh(id), ...sv } : fresh(id, at);
     show();
   }
-  const persist = () => { saves[G.id] = { node: G.node, items: G.items, log: G.log, hist: G.hist }; store.set('saves', saves); store.set('last', G.id); };
+  const persist = () => { saves[G.id] = { node: G.node, items: G.items, log: G.log, hist: G.hist, ...(G.seq && { seq: G.seq }) }; store.set('saves', saves); store.set('last', G.id); };
   function show() {
     view = 'play';
     const s = story(G.id), n = s.nodes[G.node], c = Art.cast[n.w];
     G.opts = n.o.filter(o => !o[3]?.need || G.items.includes(o[3].need));
-    G.fails = 0; G.done = false;
+    if (s.quick) mix(G.opts); // 正經的答案不要老是排第一
+    G.fails = 0; G.done = false; G.react = false;
     app.className = 'play' + (prefs.zh ? '' : ' nozh') + (tapMode() ? ' tap' : '');
     app.style.setProperty('--c', s.color);
     app.innerHTML = `<div class="stage">${Art.scene(n.s)}${Art.actor(n.w, n.m)}
-        <div class="bar"><a class="round" href="#/" aria-label="回首頁">${ico('back')}</a><span class="ttl">${esc(s.title)}</span><button type="button" class="round" id="setBtn" aria-label="設定">${ico('gear')}</button></div>
-        <p class="who">${esc(c.name)}<small>${c.role}</small></p>
+        <div class="bar"><a class="round" href="#/" aria-label="回首頁">${ico('back')}</a><span class="ttl">${s.quick ? `${G.log.length + 1} / ${G.seq.length} ${s.type === 'mock' ? `答對 ${right()}` : esc(n.name)}` : esc(s.title)}</span><button type="button" class="round" id="setBtn" aria-label="設定">${ico('gear')}</button></div>
+        <p class="who">${esc(c.name)}<small>${esc(n.role || c.role)}</small></p>
         ${G.items.length ? `<ul class="items" aria-label="你有的東西">${G.items.map(k => `<li title="${esc(s.items[k][1])}">${esc(s.items[k][0])}</li>`).join('')}</ul>` : ''}
       </div>
       <div class="panel"><div class="scrolly">
         ${n.n ? `<div class="narr" data-def><p>${rich(n.n[0])}</p><p class="zh">${esc(n.n[1])}</p></div>` : ''}
-        <div class="line" data-def><p class="en">${rich(n.t[0])}</p><p class="zh">${esc(n.t[1])}</p>
+        ${n.senior ? '<p class="tag65">65/20 特別題</p>' : ''}<div class="line" data-def><p class="en">${rich(n.t[0])}</p><p class="zh">${esc(n.t[1])}</p>
           <div class="tools"><button type="button" id="again">${ico('play')}再聽一次</button><button type="button" id="slow">${ico('slow')}慢速</button><button type="button" id="zhBtn" aria-pressed="${prefs.zh}">中文</button></div></div>
         <ol class="opts" aria-label="你可以說">${G.opts.map((o, i) => `<li class="opt" data-i="${i}" data-def style="--n:${i}"><div class="txt"><p class="en">${rich(o[0], true)}</p><p class="zh">${esc(o[1])}</p>${o[3]?.need ? `<p class="need">因為你有${esc(s.items[o[3].need][1])}</p>` : ''}</div>
           <button type="button" class="hear" aria-label="聽這一句的發音">${ico('play')}</button><button type="button" class="pick">選這句</button></li>`).join('')}</ol></div>
-        <div class="dock"><button type="button" id="mic">${ico('mic')}</button><p id="msg" role="status"></p></div>
+        <div class="dock"><button type="button" id="mic">${ico('mic')}</button><p id="msg" role="status"></p><button type="button" class="btn" id="next" hidden>繼續</button></div>
       </div>`;
     collect(n.t[0]); if (n.n) collect(n.n[0]); G.opts.forEach(o => collect(o[0]));
     persist();
@@ -141,14 +201,14 @@
   }
   const MSG = { idle: '按麥克風，把其中一句唸出來', talk: '仔細聽，想插話可以直接按麥克風', listen: '我在聽，請唸出其中一句', off: '點一句來回答' };
   function state(s, msg) {
-    const d = $('.dock'); if (!d || !G) return;
+    const d = $('.dock'); if (!d || !G || G.react) return;
     $('.stage .actor')?.classList.toggle('talking', s === 'talk');
     if (tapMode() && (s === 'idle' || s === 'talk')) s = 'off';
     d.dataset.s = s;
     $('#msg').textContent = msg || MSG[s] || '';
     const m = $('#mic'); m.innerHTML = ico(s === 'listen' ? 'stop' : 'mic'); m.setAttribute('aria-label', s === 'listen' ? '停止聆聽' : '開始說話');
   }
-  const quiet = () => { Speech.abort(); Speech.stop(); clearMarks(); };
+  const quiet = () => { Speech.abort(); Speech.stop(); clearMarks(); $('.stage .actor')?.classList.remove('talking'); };
   const clearMarks = () => $$('.opt .w.hit').forEach(w => w.classList.remove('hit'));
   function say(rate) {
     const n = story(G.id).nodes[G.node];
@@ -194,6 +254,7 @@
     const s = story(G.id), o = G.opts[i], from = { node: G.node, items: [...G.items], n: G.log.length };
     $$('.opt').forEach((e, k) => e.classList.add(k === i ? 'chosen' : 'gone'));
     Speech.ding('ok');
+    if (s.quick) return react(o, from, pct, by);
     const e = o[3] || {}; let msg = by === 'voice' ? `很好！唸對了 ${pct}%` : '選好了';
     if (e.give && !G.items.includes(e.give)) { G.items.push(e.give); msg += `，得到${s.items[e.give][1]}`; }
     state('done', msg);
@@ -201,19 +262,52 @@
     const me = G;
     setTimeout(() => { if (G !== me || view !== 'play') return; G.node = o[2]; s.ends[o[2]] ? finish() : show(); }, e.give ? 1700 : 1150);
   }
+  // 小情境：對方馬上回應你說的話，再往下一個
+  function react(o, from, pct, by) {
+    const s = story(G.id), n = s.nodes[G.node], x = o[3], me = G, test = s.type === 'exam' || s.type === 'mock', judged = test || s.type === 'iv';
+    G.hist.push(from); G.log.push([o[0], o[1], by === 'voice' ? pct : null, x.ok, test && !x.ok ? n.o.find(p => p[3].ok).slice(0, 2) : 0]);
+    G.go = nextNode(); s.ends[G.go] || (saves[G.id] = { node: G.go, items: [], log: G.log, hist: G.hist, seq: G.seq }, store.set('saves', saves));
+    state('done', (judged ? x.ok ? '答得好' : test ? '答錯了' : '可以說得更清楚' : x.ok ? '說得好' : '真敢說') + (by === 'voice' ? `，唸對 ${pct}%` : ''));
+    setTimeout(() => {
+      if (G !== me || view !== 'play') return;
+      G.react = true;
+      const st = $('.stage'), line = $('.line');
+      $('.actor', st).outerHTML = Art.actor(n.w, judged ? x.ok ? 'happy' : 'worried' : x.ok ? 'happy' : 'surprised');
+      $('.narr')?.remove();
+      line.className = 'line react' + (judged ? x.ok ? ' yes' : ' no' : '');
+      line.innerHTML = `<p class="en">${rich(x.r[0])}</p><p class="zh">${esc(x.r[1])}</p>${n.now ? `<p class="small">這個答案會隨選舉或任命改變，面試前請查${link(UPD, '官網最新答案')}。</p>` : ''}`;
+      collect(x.r[0]);
+      $('.scrolly').scrollTop = 0;
+      $('.dock').dataset.s = 'react'; const b = $('#next'); b.hidden = false; b.focus({ preventScroll: true });
+      $('.actor', st).style.animation = 'none'; $('.actor', st).classList.add('talking');
+      if (s.type === 'mock') $('.ttl').textContent = `${G.log.length} / ${G.seq.length} 答對 ${right()}`;
+      Speech.speak(x.r[0], Art.cast[n.w], prefs.rate, () => {
+        if (G !== me || !G.react) return;
+        $('.actor', st)?.classList.remove('talking');
+        if (prefs.auto && !(judged && !x.ok) && !dlg.open) G.timer = setTimeout(() => G === me && G.react && forward(), 1200); // 答錯時停下來讓人看完
+      });
+    }, 650);
+  }
+  function forward() {
+    clearTimeout(G.timer); Speech.stop(); G.react = false; G.node = G.go;
+    story(G.id).ends[G.node] ? finish() : show();
+  }
   function finish() {
     view = 'end';
     const s = story(G.id), k = G.node, e = s.ends[k], last = s.nodes[G.hist.at(-1).node], list = got[G.id] ||= [];
     const isNew = !list.includes(k); if (isNew) { list.push(k); store.set('got', got); }
     delete saves[G.id]; store.set('saves', saves);
     const said = G.log, ph = new Map(); said.forEach(l => findPhrases(l[0]).forEach(x => ph.set(x.p.en, x.p)));
+    const missed = said.map((l, i) => l[4] && [s.nodes[G.seq[i]].t, l[4]]).filter(Boolean), test = s.type === 'exam' || s.type === 'mock';
+    const score = missed.length ? `<h2>要再複習的題目</h2><ol class="said">${missed.map(([q, a]) => `<li><button type="button" class="hearp" data-say="${esc(a[0])}" aria-label="聽答案的發音">${ico('play')}</button><div><p class="en">${esc(q[0])}</p><p class="zh">${esc(q[1])}</p><p><b>${esc(a[0])}</b> ${esc(a[1])}</p></div></li>`).join('')}</ol>` : '';
     const v = said.filter(l => l[2] != null), avg = v.length ? Math.round(v.reduce((a, l) => a + l[2], 0) / v.length) : 0;
     app.className = 'play end' + (prefs.zh ? '' : ' nozh');
     app.innerHTML = `<div class="stage">${Art.scene(last.s)}${Art.actor(last.w, { good: 'happy', ok: 'neutral', odd: 'surprised' }[e[0]])}<div class="bar"><a class="round" href="#/" aria-label="回首頁">${ico('back')}</a><span class="ttl">${esc(s.title)}</span></div></div>
-      <div class="panel"><div class="scrolly"><p class="kind ${e[0]}">${{ good: '好結局', ok: '普通結局', odd: '意外結局' }[e[0]]}${isNew ? '，第一次發現' : ''}</p>
+      <div class="panel"><div class="scrolly"><p class="kind ${e[0]}">${test ? '考試結果' : s.type === 'iv' ? '面試練習' : { good: '好結局', ok: '普通結局', odd: '意外結局' }[e[0]]}${isNew && !test && s.type !== 'iv' ? '，第一次發現' : ''}</p>
         <h1>${esc(e[1])}</h1><p class="zh big">${e[2]}</p><div class="tale" data-def><p class="en">${rich(e[3])}</p><p class="zh">${esc(e[4])}</p></div>
-        <p class="prog"><span style="width:${list.length / Object.keys(s.ends).length * 100}%"></span></p><p class="small">這個劇本的結局 ${list.length} / ${Object.keys(s.ends).length}${v.length ? `，這次開口 ${v.length} 句，平均唸對 ${avg}%` : ''}</p>
+        <p class="prog"><span style="width:${(test ? right() / said.length : list.length / Object.keys(s.ends).length) * 100}%"></span></p><p class="small">${test ? `答對 ${right()} / ${said.length} 題` : `${s.quick ? '這一包' : '這個劇本'}的結局 ${list.length} / ${Object.keys(s.ends).length}`}${v.length ? `，這次開口 ${v.length} 句，平均唸對 ${avg}%` : ''}</p>
         <p class="acts"><button type="button" class="btn" id="undo">${ico('redo')}回到上一個選擇</button><button type="button" class="btn ghostb" data-new="${G.id}">從頭再玩</button><button type="button" class="btn ghostb" data-open="${nextOf(G.id)}">下一個：${story(nextOf(G.id)).zh}</button><a class="btn ghostb" href="#/">其他劇本</a></p>
+        ${score}
         ${ph.size ? `<h2>這次用到的片語</h2><ul class="plist">${[...ph.values()].map(p => `<li><button type="button" class="hearp" data-say="${esc(p.en)}" aria-label="聽發音">${ico('play')}</button><b>${esc(p.en)}</b><span>${esc(p.zh)}</span></li>`).join('')}</ul>` : ''}
         <h2>你說過的句子</h2><ol class="said">${said.map(l => `<li><button type="button" class="hearp" data-say="${esc(l[0])}" aria-label="聽發音">${ico('play')}</button><div><p class="en">${esc(l[0])}</p><p class="zh">${esc(l[1])}</p></div>${l[2] != null ? `<em>${l[2]}%</em>` : ''}</li>`).join('')}</ol></div></div>`;
     collect(e[3]); Speech.ding('end');
@@ -245,12 +339,14 @@
     const t = e.target.closest('button,a,.ph,.opt'); if (!t) { if (e.target === dlg) dlg.close(); return; }
     const d = t.dataset;
     if (d.tab) return setTab(d.tab);
+    if (d.kind) { kind = d.kind; store.set('kind', kind); $('#shelf').innerHTML = shelf(); return $(`[data-kind="${kind}"]`).focus(); }
+    if (t.id === 'next') return G?.react && forward();
     if (t.id === 'pick') return $('.tabs').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-    if (t.id === 'lucky') { const fresh = STORIES.filter(s => !got[s.id]), from = fresh.length ? fresh : STORIES; return intro(from[Math.random() * from.length | 0].id); } // 優先抽沒玩過的
+    if (t.id === 'lucky') { if (Math.random() < .5) return intro(talks[Math.random() * talks.length | 0].id); const fresh = STORIES.filter(s => !got[s.id]), from = fresh.length ? fresh : STORIES; return intro(from[Math.random() * from.length | 0].id); } // 優先抽沒玩過的
     if (d.open) return intro(d.open);
     if ('close' in d) return dlg.close();
-    if (d.new || d.go) { const id = d.new || d.go; if (d.new) { delete saves[id]; store.set('saves', saves); } Speech.unlock(); dlg.close(); return go('#/play/' + id); }
-    if (d.ph) return showDef(t);
+    if (d.new || d.go) { const id = d.new || d.go; if (d.new) { delete saves[id]; store.set('saves', saves); } startAt = +d.at || 0; Speech.unlock(); dlg.close(); return go('#/play/' + id); }
+    if (d.ph) { if (G) clearTimeout(G.timer); return showDef(t); }
     if (d.say) return Speech.speak(d.say, null, prefs.rate);
     if (t.id === 'setBtn') return settings();
     if (t.id === 'undo') { const h = G.hist.pop(); G.node = h.node; G.items = h.items; G.log.length = h.n; return show(); }
@@ -271,6 +367,7 @@
   document.addEventListener('input', e => {
     const t = e.target;
     if (t.id === 'q') { const v = t.value.trim().toLowerCase(); let n = 0; $$('.cards li').forEach(l => { l.hidden = !l.dataset.t.includes(v); n += !l.hidden; }); $('.none').hidden = n > 0; }
+    if (t.id === 'find') return search(t.value);
     if (t.id === 'pZh') prefs.zh = t.checked; else if (t.id === 'pAuto') prefs.auto = t.checked; else if (t.id === 'pTap') prefs.tap = t.checked; else if (t.id === 'pRate') prefs.rate = +t.value; else return;
     applyPrefs();
   });
@@ -282,6 +379,7 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { quiet(); if (view === 'play' && !G.done) state('idle'); } });
   function route() {
+    if (G) clearTimeout(G.timer);
     quiet(); if (dlg.open) dlg.close();
     const [, a, b] = location.hash.split('/');
     if (a === 'play' && story(b)) enter(b); else if (a === 'book') book(); else home();
