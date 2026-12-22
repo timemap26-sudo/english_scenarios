@@ -49,10 +49,11 @@
 
   /* ---------- 首頁 ---------- */
   const GROUPS = [['談生意', '開價、提案、簽約、收款', ['deal', 'proposal', 'contract', 'payment', 'client', 'dinner']],
-    ['會議社交', '主持、報告、認識新朋友', ['meeting', 'call', 'present', 'network']],
+    ['會議專業', '主持、簡報、募資、危機處理', ['investor', 'crisis', 'meeting', 'call', 'present', 'network']],
     ['辦公室', '閒聊、面談、帶人、談條件', ['office', 'coffee', 'newbie', 'raise', 'review', 'interview']],
-    ['中醫診所', '接電話、顧櫃檯、談合作', ['booking', 'frontdesk', 'clinicboss', 'corporate']],
-    ['生活冒險', '派對、旅行，還有一些怪事', ['party', 'london', 'jungle', 'train', 'space', 'hotel']]]
+    ['中醫診所', '接電話、當翻譯、談合作、上電視', ['consult', 'herbs', 'tvcrew', 'corporate', 'booking', 'frontdesk', 'clinicboss']],
+    ['生活趣事', '約會、室友、派對、旅行', ['date', 'roommate', 'party', 'london']],
+    ['探險奇遇', '海盜、雪山、叢林，還有外星人', ['pirate', 'yeti', 'jungle', 'train', 'space', 'hotel']]]
     .map(([h, sub, ids]) => [h, sub, ids.filter(story)]);
   const ALL = '全部';
   let tab = store.get('tab', GROUPS[0][0]);
@@ -60,7 +61,7 @@
   const shelf = () => GROUPS.filter(g => tab === ALL || g[0] === tab).map(([h, sub, ids]) => `<section><h2>${h}<small>${sub}</small></h2><div class="grid">${ids.map(cover).join('')}</div></section>`).join('');
   function setTab(t) {
     tab = t; store.set('tab', t);
-    $$('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
+    $$('.tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
     $('#shelf').innerHTML = shelf();
   }
   // 同一類的下一個劇本，讓玩家玩完可以直接接著玩
@@ -85,7 +86,7 @@
       <div class="stagepic" aria-hidden="true">${Art.scene('meeting')}${Art.actor('leo', 'worried')}${Art.actor('grant', 'surprised')}${Art.actor('nina', 'happy')}
         <div class="demo"><p>Do you want to kick things off?</p><ol>${demo.map(([t, on]) => `<li${on ? ' class="on"' : ''}>${t.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ')}</li>`).join('')}</ol></div></div></header>
       ${notice()}
-      <main><div class="tabs" role="group" aria-label="劇本分類">${[...GROUPS.map(g => [g[0], g[2].length]), [ALL, STORIES.length]].map(([t, n]) => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${t}<small>${n}</small></button>`).join('')}</div>
+      <main><div class="tabs" role="group" aria-label="劇本分類">${[...GROUPS.map(g => [g[0], g[2].length]), [ALL, STORIES.length]].map(([t, n]) => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${t}<small>${n}</small></button>`).join('')}<button type="button" id="lucky">隨機<small>抽一個</small></button></div>
         <div id="shelf">${shelf()}</div></main>
       <footer><p>語音辨識由瀏覽器提供，聲音可能會送到瀏覽器廠商的伺服器處理；這個網站不會錄音，進度只存在你的裝置上。</p></footer>`;
   }
@@ -245,6 +246,7 @@
     const d = t.dataset;
     if (d.tab) return setTab(d.tab);
     if (t.id === 'pick') return $('.tabs').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    if (t.id === 'lucky') { const fresh = STORIES.filter(s => !got[s.id]), from = fresh.length ? fresh : STORIES; return intro(from[Math.random() * from.length | 0].id); } // 優先抽沒玩過的
     if (d.open) return intro(d.open);
     if ('close' in d) return dlg.close();
     if (d.new || d.go) { const id = d.new || d.go; if (d.new) { delete saves[id]; store.set('saves', saves); } Speech.unlock(); dlg.close(); return go('#/play/' + id); }

@@ -586,6 +586,187 @@ take it or leave it|要不要隨你
 take that back|收回剛才的話
 a big claim|誇大的說法
 with your own eyes|親眼
+step in|幫忙、介入
+sore all over|全身痠痛
+in good hands|交給可靠的人
+that's bananas|太瘋狂了
+where does it hurt|哪裡痛
+a dull ache|悶痛|dull ache|sharp or dull
+comes and goes|時好時壞|comes? and goe?s?
+rate it from one to ten|從一到十打分數
+medical history|病史
+thin my blood|抗凝血|thin (?:my|his) blood
+bruise|瘀青
+cupping|拔罐
+pulse|脈搏
+now that you mention it|你這麼一說
+spoke up|勇敢說出來
+in plain English|用白話說
+get plenty of rest|多休息
+like a new person|煥然一新
+good to go|可以出發、沒問題
+make up your mind|做決定
+no pain, no gain|沒有付出就沒有收穫
+down the drain|泡湯、白費
+smells fishy|事有蹊蹺
+drop everything|放下手邊一切
+think straight|頭腦清楚|think(?:ing)? straight
+my bad|我的錯
+messed up|搞砸|mess(?:ed)? (?:things )?up
+nobody's perfect|人非聖賢
+wasn't born yesterday|不是三歲小孩
+mixed up|弄混
+come to think of it|這樣一想
+hope for the best|盡人事聽天命
+picking up|接電話；（生意）好轉
+put my mind at ease|讓我放心
+hold off|先暫緩
+putting two and two together|拼湊線索、推論
+out of breath|喘不過氣
+no harm done|沒造成傷害
+it takes two to tango|一個巴掌拍不響
+all's well that ends well|結局好就一切都好
+snail mail|傳統郵件
+keep your cool|保持冷靜
+on the double|趕快
+kick it out|趕出去
+rundown|流程概要
+look like a million dollars|看起來棒極了
+below the belt|太傷人、不公平的攻擊
+got cold feet|臨陣退縮、怯場
+cat got your tongue|怎麼不說話了
+went blank|腦袋一片空白
+take a hike|滾開
+shots fired|開火了、嗆聲
+I couldn't have said it better|說得太好了
+goosebumps|雞皮疙瘩
+go with the flow|順其自然
+works like a charm|效果好極了
+target customer|目標客戶
+caught my attention|引起我的注意
+talk is cheap|說得容易
+early days|還在起步階段
+off the top of my head|憑印象、不假思索
+got carried away|太投入、過頭了|(?:got|get) carried away
+got each other's back|互相支持
+saved my bacon|救了我一命
+patent|專利
+a head start|搶先起步
+bet on you|押注在你身上
+throw in the towel|認輸放棄
+skin in the game|自己也有投入、有風險
+cut to the chase|直接講重點
+scale up|擴大規模
+runway|（新創）資金可撐的時間
+money grows on trees|錢從天上掉下來
+got guts|有膽量
+open doors|帶來機會
+you're on|一言為定
+on one condition|有一個條件
+go it alone|單打獨鬥
+damage control|損害控制、危機處理
+went wrong|出錯
+ahead of the story|搶在新聞之前
+a statement|（官方）聲明
+get right on it|馬上處理
+a bug|程式錯誤
+roll it out|正式推出
+the clock is ticking|時間緊迫
+haste makes waste|欲速則不達
+what's the worst that could happen|最糟能怎樣
+blowing up|（訊息）爆量
+no comment|無可奉告
+add fuel to the fire|火上加油
+come clean|坦白
+heads roll|有人要負責下台
+the buck stops with me|由我負全責
+threw me under the bus|出賣我、拿我當代罪羔羊
+sign off on|核准
+set the record straight|澄清事實
+plead the fifth|拒絕回答
+on behalf of|代表
+dodging the question|迴避問題
+earn it back|重新贏回
+a full refund|全額退費
+turned it around|扭轉局面
+put a crisis plan in place|建立危機應變計畫
+missed the boat|錯過機會、沒搭上船|missed? the boat
+beggars can't be choosers|沒得挑
+stinks to high heaven|臭氣沖天
+spills the beans|洩漏秘密
+make a mean|某道菜做得超棒
+chopped liver|被忽視的人
+walk the plank|走跳板（海盜處刑）
+after my own heart|跟我志趣相投
+push your luck|得寸進尺
+fortune favours the bold|幸運眷顧勇者
+slow and steady wins the race|穩紮穩打才會贏
+over the moon|欣喜若狂
+in the same boat|同病相憐、在同一條船上
+hang on tight|抓緊
+brace yourselves|做好準備、抓穩
+land ahoy|看到陸地了
+X marks the spot|目標就在這裡
+if the shoe fits, wear it|若說中了就認吧
+it's all Greek to me|我完全看不懂
+shaking like a leaf|抖得像片葉子
+do the honours|由你來執行（儀式）
+turn on a dime|瞬間改變
+just in case|以防萬一
+time is of the essence|時間很寶貴
+take any chances|冒險
+hanging on by a thread|千鈞一髮、岌岌可危
+out of your mind|瘋了
+I'll believe it when I see it|眼見為憑
+with a grain of salt|持保留態度
+curiosity killed the cat|好奇心會害死貓
+wait out the storm|等暴風雨過去
+run for the hills|趕快逃命
+lost my cool|失去冷靜
+face the music|勇敢面對後果
+play dead|裝死
+plenty more where that came from|還有很多
+off key|走音
+face to face|面對面
+in hot water|惹上麻煩
+an honest mistake|無心之過
+big time|非常、大大地
+hard on yourself|對自己嚴苛
+good company|令人愉快的同伴
+a real catch|條件很好的對象
+chicken out|臨陣脫逃
+once in a blue moon|千載難逢、極少
+back out|反悔退出
+give up on you|對你死心
+no excuse|不是藉口
+eat a horse|餓得可以吃下一頭牛
+make head or tail of|搞懂
+I'm game|我願意奉陪
+makes you tick|讓你有動力|makes? you tick
+couch potato|沙發馬鈴薯、懶人
+I'm hooked|我迷上了
+red flag|警訊
+got your back|挺你、支持你
+fancy meeting you here|真巧在這裡遇到你
+roll up our sleeves|捲起袖子準備工作
+take it slow|慢慢來
+head over heels|神魂顛倒
+dirt cheap|便宜得離譜
+a handful|很難搞的人
+gotcha|騙到你了、抓到你了
+get along|相處融洽
+crack of dawn|天剛亮
+up the wall|（把人）逼瘋
+by any chance|該不會、有沒有可能
+clear the air|把話說開
+had the munchies|嘴饞
+we're even|扯平了
+water under the bridge|過去的事就算了
+it's the thought that counts|心意最重要
+over the top|太誇張
+the suspense is killing me|我好奇死了
+ignorance is bliss|無知就是福
+full of surprises|充滿驚喜
 `.trim().split('\n').map(l => { const [en, zh, re] = l.split('|'); const r = l.split('|').slice(2).join('|'); return { en, zh, re: new RegExp('(?<![A-Za-z])(?:' + (r || en.replace(/[.*+?^${}()[\]\\]/g, '\\$&')) + ')(?![A-Za-z])', 'i') }; })
   .sort((a, b) => b.en.length - a.en.length);
 /* 傳回 [{start, end, p}]，較長的片語優先、不重疊 */
