@@ -179,7 +179,7 @@ dialog h2{font-size:32px}
 @media(min-width:1100px){.home .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* 手機：一列一個劇本，整個分類一個畫面看得完 */
 @media(max-width:600px){.home main{gap:16px;padding-top:24px}#shelf{gap:32px}.home h2{margin-bottom:12px}
-  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tabs button{padding:6px 4px;gap:5px;font-size:16px}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tabs button{flex-direction:column;padding:7px 2px;gap:0;font-size:16px;line-height:1.35}
   .home .grid{grid-template-columns:minmax(0,1fr);gap:10px}.home .cover{flex-direction:row;align-items:center;border-radius:16px}.home .cover:hover{transform:none}
   .home .cover .pic{width:104px;height:88px;aspect-ratio:auto;flex:none}.home .cover .pic em{top:auto;bottom:0;left:0;right:0;border-radius:0;padding:1px 0;text-align:center;font-size:13px}.home .cap{padding:8px 14px;flex:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
