@@ -523,6 +523,69 @@ take it personally|放在心上
 look our patients in the eye|坦然面對
 one step at a time|一步一步來
 keep it all together|把一切打理好
+match that|開出一樣的條件
+talk numbers|談數字、談價錢
+including shipping|含運費
+trial order|試訂、小量訂購
+as low as we can go|底線、最低價
+lose money|賠錢
+what's in it for me|對我有什麼好處
+give up|放棄
+a straight answer|直接的回答
+picked by hand|手工採摘
+born ready|天生準備好了
+that makes sense|有道理
+a full house|客滿
+out the door|排到門外|line out the door
+aim for|以…為目標
+lead with|以…開頭
+the short version|簡短版
+under your limit|在你的上限以內
+next steps|接下來的步驟
+news to me|我第一次聽說
+lost your mind|瘋了
+go big or go home|要玩就玩大的
+a plane to catch|要趕飛機
+Good point|說得好、有道理
+fine print|（合約）小字、細則
+way out|出路、退路
+up front|預先（付款）
+paid in full|全額付清
+limit that to|限制在…以內
+clarify|說明清楚
+in that case|這樣的話
+days' notice|…天前通知
+no hard feelings|不傷和氣、別放心上
+a clean break|乾脆地結束關係
+have a deal|成交、達成協議
+shake on it|握手成交
+from top to bottom|從頭到尾
+put that pen down|把筆放下
+unpaid invoice|未付的請款單
+getting paid|收到款項
+owe us|欠我們
+the thing is|是這樣的、問題是
+money is tight|手頭很緊
+an exact date|確切的日期
+company policy|公司規定
+work something out|想出辦法
+late fee|滯納金
+nothing personal|對事不對人
+doing my job|做我分內的事
+write back|回信
+stiff neck|脖子僵硬|stiff necks?
+look after|照顧、照料
+a fixed fee|固定費用
+it depends on|要看…而定
+show up|出現、到場
+spread the word|幫忙宣傳
+book ahead|事先預約
+percent off|打折、減價（%）
+play it safe|保險一點、不冒險
+take it or leave it|要不要隨你
+take that back|收回剛才的話
+a big claim|誇大的說法
+with your own eyes|親眼
 `.trim().split('\n').map(l => { const [en, zh, re] = l.split('|'); const r = l.split('|').slice(2).join('|'); return { en, zh, re: new RegExp('(?<![A-Za-z])(?:' + (r || en.replace(/[.*+?^${}()[\]\\]/g, '\\$&')) + ')(?![A-Za-z])', 'i') }; })
   .sort((a, b) => b.en.length - a.en.length);
 /* 傳回 [{start, end, p}]，較長的片語優先、不重疊 */
