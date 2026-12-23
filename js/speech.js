@@ -28,11 +28,20 @@
   /* iOS 需要在使用者點擊時先發聲一次才會解鎖 */
   const unlock = () => { if (syn) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; syn.speak(u); } };
 
-  function abort() { if (rec) { const r = rec; rec = null; r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch (e) { } } }
+  let wait = 0;
+  function abort() { clearTimeout(wait); if (rec) { const r = rec; rec = null; r.onstart = r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch (e) { } } }
   /* on.heard(候選文字[], 是否最終) 傳回 true 表示已選中；on.end(錯誤代碼, 有沒有聽到東西) */
   function listen(on) {
     abort(); stop();
-    const r = rec = new SR(); let err = '', got = false;
+    const r = rec = new SR(); let err = '', got = false, last = null;
+    /* iPhone 的 Safari 常常不送最終結果，也不送 onend，所以自己計時收尾：把最後聽到的當成最終結果來比對 */
+    const finish = () => {
+      if (rec !== r) return;
+      const hit = last && on.heard(last, true);
+      abort(); if (!hit) on.end(err, got);
+    };
+    const arm = ms => { clearTimeout(wait); wait = setTimeout(finish, ms); };
+    r.onstart = () => { if (rec === r && !got) arm(10000); };
     r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
     r.onresult = e => {
       if (rec !== r) return;
@@ -45,11 +54,14 @@
       }
       if (!alts[0].trim()) return;
       got = true;
-      if (on.heard(alts, final)) abort();
+      if (on.heard(alts, final)) return abort();
+      last = final ? null : alts; // 已經用最終結果比過的不用再比
+      arm(final ? 1000 : 1800);
     };
     r.onerror = e => { err = e.error; };
-    r.onend = () => { if (rec === r) { rec = null; on.end(err, got); } };
-    try { r.start(); } catch (e) { rec = null; on.end('start', false); }
+    r.onend = finish;
+    arm(25000); // 第一次使用要留時間讓人按「允許」
+    try { r.start(); } catch (e) { abort(); on.end('start', false); }
   }
   let ac;
   function ding(kind) {

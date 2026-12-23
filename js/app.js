@@ -199,6 +199,7 @@
     say(1);
     if (saves[G.id].hist.length === 0) window.scrollTo(0, 0);
   }
+  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
   const MSG = { idle: '按麥克風，把其中一句唸出來', talk: '仔細聽，想插話可以直接按麥克風', listen: '我在聽，請唸出其中一句', off: '點一句來回答' };
   function state(s, msg) {
     const d = $('.dock'); if (!d || !G || G.react) return;
@@ -238,7 +239,7 @@
         if (!G || G.done) return;
         if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'start') {
           if (micOK) { micOK = false; state('idle'); return; } // 自動開麥被瀏覽器擋下，改成手動按
-          G.fails = 2; allowPick(); state('idle', '麥克風沒有開放。請在網址列允許使用麥克風，或先用「選這句」繼續。'); return;
+          G.fails = 2; allowPick(); state('idle', IOS ? '語音辨識沒有開放。請用 Safari 開啟並允許麥克風，再到 iPhone「設定 > 一般 > 鍵盤」打開「啟用聽寫」。也可以先用「選這句」繼續。' : '麥克風沒有開放。請在網址列允許使用麥克風，或先用「選這句」繼續。'); return;
         }
         if (err === 'network' || err === 'audio-capture' || err === 'language-not-supported') { G.fails = 2; allowPick(); state('idle', err === 'audio-capture' ? '找不到麥克風。可以先用「選這句」繼續。' : '語音辨識現在連不上。可以先用「選這句」繼續，或換用 Chrome、Safari。'); return; }
         if (!any) { state('idle', '沒有聽到聲音，再按一次麥克風試試'); return; }
